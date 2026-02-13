@@ -1,20 +1,31 @@
+import { useEffect } from "react";
 import { ToastContainer } from "react-toastify"
 import 'react-toastify/dist/ReactToastify.css';
-import TodoInput from "./components/TodoInput";
-import TodoList from "./components/TodoList";
-import { useEffect, useState } from "react";
+import ProductService from "./services/productService";
+import axios from "axios";
+
+axios.defaults.baseURL = "https://dummyjson.com"
+
 
 function App() {
   
   
-const [todosItems, setTodosItems] = useState([]);
+
+// useEffect(() => {
+//   ProductService.getAllProducts()
+//     .then((response) => {
+//       console.log(response)
+//     })
+//     .catch((error) => console.log(error));
+// },[])
 
 useEffect(() => {
-  console.log(todosItems);
-  
-
-},[todosItems])
-
+  ProductService.getSingleProduct(1)
+    .then((response) => {
+      console.log(response)
+    })
+    .catch((error) => console.log(error));
+},[])
  
 
   return (
@@ -23,9 +34,7 @@ useEffect(() => {
     <div className="container mx-auto flex flex-col items-center justify-center ">
       <h1 className="text-[60px] text-green-500 font-extrabold my-[30px]">Lodo App</h1>
 
-    <TodoInput todosItems={todosItems} setTodosItems={setTodosItems} />
-    <TodoList todosItems={todosItems} setTodosItems={setTodosItems} />
-    <ToastContainer />
+    
 
     </div>
     
